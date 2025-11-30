@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>사람들이 나를 은근히 두려워하는 이유 테스트</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<!-- Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+    body { margin: 0; background: #ffe6ef; font-family: 'Gowun Dodum', sans-serif; display: flex; justify-content: center; padding: 40px 0; }
+    .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffd4e8; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 9999; }
+    .loader i { font-size: 60px; color: #ff3e85; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1);} 50% { transform: scale(1.2);} 100% { transform: scale(1);} }
+
+    .container { width: 90%; max-width: 420px; background: #ffffff; padding: 28px; border-radius: 18px; box-shadow: 0 6px 20px rgba(255, 138, 170, 0.3); text-align: center; display: none; position: relative; overflow: hidden; }
+
+    .bg-heart { position: absolute; width: 20px; height: 20px; background: #ff8fb7; opacity: 0.4; bottom: -20px; border-radius: 50%; animation: floatUp 6s infinite; }
+
+    @keyframes floatUp { 0% { transform: translateY(0) scale(1);} 100% { transform: translateY(-600px) scale(0.2); opacity: 0;} }
+
+    h1 { font-size: 26px; color: #ff3e85; margin-bottom: 10px; }
+
+    .visitor-count { margin-top: 6px; color: #ff6ba3; font-size: 14px; }
+
+    .question { margin-top: 25px; color: #ff6ba3; font-size: 20px; font-weight: bold; }
+
+    .option { background: #ffe3ee; padding: 14px; margin-top: 14px; border-radius: 14px; cursor: pointer; transition: 0.2s; font-size: 17px; text-align: left; display: flex; align-items: center; gap: 10px; }
+
+    .option:hover { background: #ffbcd7; transform: scale(1.02); }
+
+    .result { display: none; text-align: center; margin-top: 25px; }
+
+    .result-icon { font-size: 50px; color: #ff3e85; margin-bottom: 10px; }
+    .character-img { width: 180px; margin: 10px auto; display: block; }
+
+    .restart { margin-top: 20px; padding: 12px 20px; background: #ff3e85; color: #fff; border: none; border-radius: 12px; cursor: pointer; font-size: 17px; }
+
+    .share-box { margin-top: 15px; }
+    .share-btn { margin: 5px; background: #ff8fb7; padding: 10px 15px; border-radius: 10px; color: white; cursor: pointer; display: inline-block; }
+
+    .ad-section { margin-top: 18px; text-align: center; }
+    .ad-note { margin-top: 8px; font-size: 12px; color: #777; }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <i class="ri-shield-flash-fill"></i>
+    <p>로딩중...</p>
+</div>
+
+<div class="container" id="mainBox">
+
+    <div class="bg-heart" style="left:10%; animation-delay:0s;"></div>
+    <div class="bg-heart" style="left:50%; animation-delay:1s;"></div>
+    <div class="bg-heart" style="left:80%; animation-delay:2s;"></div>
+
+    <h1><i class="ri-eye-close-fill"></i> 사람들이 나를 은근히 두려워하는 이유 테스트</h1>
+    <p style="color:#ff8eb4;">사람들이 너에게 ‘기싸움’ 걸기 어려워하는 진짜 이유는?</p>
+
+    <div class="visitor-count" id="visitorCount">총 방문자: 로딩중...</div>
+
+    <div id="quiz"></div>
+
+    <div class="result" id="result">
+        <i class="result-icon ri-shield-star-fill"></i>
+        <img id="charImg" class="character-img" src="" alt="캐릭터 이미지" />
+        <h2 id="resultTitle"></h2>
+        <p id="resultDesc"></p>
+
+        <div class="share-box">
+            <div class="share-btn" onclick="copyLink()">링크 복사</div>
+        </div>
+
+        <button class="restart" onclick="location.reload()">다시 테스트</button>
+    </div>
+
+    <div class="ad-section" id="adSection" aria-hidden="false">
+        <iframe class="coupang-iframe" src="https://coupa.ng/ckRD48" width="120" height="240" frameborder="0" scrolling="no"></iframe>
+        <div class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있습니다.</div>
+    </div>
+
+</div>
+
+<script>
+setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("mainBox").style.display = "block";
+}, 800);
+
+(function(){
+    try {
+        let v = localStorage.getItem("fear_test_visit");
+        if(!v) v = 0;
+        v = parseInt(v) + 1;
+        localStorage.setItem("fear_test_visit", v);
+        document.getElementById("visitorCount").innerText = `총 방문자: ${v}명`;
+    } catch(e) {
+        document.getElementById("visitorCount").innerText = "총 방문자: -";
+    }
+})();
+
+const questions = [
+    { q:"1. 사람들이 너와 대화할 때 가장 많이 보이는 반응은?", 
+      options:[
+        {text:"말 조심하는 느낌이 든다", type:"A"},
+        {text:"괜히 긴장하는 눈빛이 보인다", type:"B"},
+        {text:"생각보다 다가오지 않는다", type:"C"}
+      ] 
+    },
+
+    { q:"2. 낯선 사람이 너를 처음 봤을 때 반응은?", 
+      options:[
+        {text:"차갑다거나 시크해 보인다는 말", type:"D"},
+        {text:"생각보다 따뜻하다는 말", type:"C"},
+        {text:"강해 보인다는 말", type:"A"}
+      ] 
+    },
+
+    { q:"3. 누군가 너를 건드리려 할 때?", 
+      options:[
+        {text:"상대가 금방 물러난다", type:"A"},
+        {text:"난 장난으로 받아들이는데 상대만 심각해진다", type:"B"},
+        {text:"아예 처음부터 건드리지 않는다", type:"D"}
+      ] 
+    },
+
+    { q:"4. 너의 감정 표현 스타일은?", 
+      options:[
+        {text:"감정을 쉽게 드러내지 않는다", type:"D"},
+        {text:"말투는 부드러워도 선을 확실히 긋는다", type:"B"},
+        {text:"겉은 차분해도 결정은 강하게 한다", type:"A"}
+      ]
+    },
+
+    { q:"5. 사람들이 너에게 조심스러운 이유는?", 
+      options:[
+        {text:"상황을 빨리 파악하는 눈치력", type:"C"},
+        {text:"한 번 선을 넘으면 바로 단호해짐", type:"A"},
+        {text:"겉보다 속이 더 냉정해 보임", type:"D"}
+      ]
+    },
+
+    { q:"6. 다툼이 생기면 너는?", 
+      options:[
+        {text:"말보다 행동으로 정리하는 편", type:"A"},
+        {text:"필요할 때만 직설적으로 말함", type:"B"},
+        {text:"상대가 먼저 지쳐서 포기함", type:"D"}
+      ]
+    },
+
+    { q:"7. 주변 사람들은 너를 어떻게 묘사함?", 
+      options:[
+        {text:"침착하고 흔들리지 않는 타입", type:"A"},
+        {text:"의외로 따뜻하지만 쉽게 다가갈 수 없음", type:"C"},
+        {text:"외유내강 스타일", type:"B"}
+      ]
+    },
+
+    { q:"8. 너의 카리스마는 어디서 오는 편?", 
+      options:[
+        {text:"표정 관리와 분위기", type:"D"},
+        {text:"판단력과 결단력", type:"A"},
+        {text:"말투와 대화 스타일", type:"B"}
+      ]
+    },
+
+    { q:"9. 신뢰를 얻는 방식은?", 
+      options:[
+        {text:"행동으로 보여줌", type:"A"},
+        {text:"말은 적지만 꾸준함으로", type:"D"},
+        {text:"논리적인 대화로 설득", type:"B"}
+      ]
+    },
+
+    { q:"10. 사람들이 너를 무서워하는 진짜 이유는?", 
+      options:[
+        {text:"위기 상황에서 너무 침착함", type:"A"},
+        {text:"상대의 감정을 너무 잘 읽음", type:"C"},
+        {text:"싸울 때 만만해 보이지 않음", type:"D"},
+        {text:"겉보다 속이 훨씬 강함", type:"B"}
+      ]
+    }
+];
+
+const results = {
+    A:{
+        title:"⚔️ 냉철한 전략가형",
+        desc:"넌 감정보다 상황 판단이 먼저인 사람. 침착함, 단호함, 결단력이 강해서 사람들이 쉽게 기싸움을 걸지 못해. 위기에도 흔들리지 않는 태도는 주변에게 '함부로 건드리면 안 되는 사람'이라는 인상을 줘.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u2694.png"
+    },
+    B:{
+        title:"🧩 침착한 분석가형",
+        desc:"넌 상대의 말투, 표정, 감정을 빠르게 읽고 계산하는 타입. 대화할 때 디테일을 너무 잘 파악해서 사람들이 너와 대립하면 불리하다고 느껴. 조용하지만 지적인 카리스마가 강해.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f52c.png"
+    },
+    C:{
+        title:"🎭 감정 간파자형",
+        desc:"넌 사람들의 속마음과 분위기를 보는 능력이 탁월해. ‘내가 뭘 생각하는지 들키는 느낌’ 때문에 사람들이 자연스럽게 긴장하지. 따뜻하지만 깊이를 알 수 없어 더 미스터리해 보임.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f3ad.png"
+    },
+    D:{
+        title:"❄️ 무표정 카리스마형",
+        desc:"넌 말보다 분위기로 영향력을 주는 사람. 표정 관리, 거리감, 차분함 때문에 사람들이 쉽게 넘볼 수 없다고 느껴. 조용하지만 눈빛과 태도에서 나오는 ‘보이지 않는 긴장감’이 매우 강함.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u2744.png"
+    }
+};
+
+let score={A:0,B:0,C:0,D:0};
+let qIndex=0;
+
+function renderQuiz(){
+    if(qIndex>=questions.length) return showResult();
+
+    const q = questions[qIndex];
+    let html = `<div class='question'><i class='ri-shield-line'></i> ${q.q}</div>`;
+
+    q.options.forEach(opt=>{
+        html += `<div class='option' onclick="selectOption('${opt.type}')">${opt.text}</div>`;
+    });
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function selectOption(type){
+    if(score[type]!==undefined) score[type]++;
+    qIndex++;
+    renderQuiz();
+}
+
+function showResult(){
+    document.getElementById("quiz").style.display = "none";
+
+    let topType = Object.keys(score).reduce((a,b)=> score[a]>=score[b]?a:b);
+
+    document.getElementById("resultTitle").innerText = results[topType].title;
+    document.getElementById("resultDesc").innerText = results[topType].desc;
+    document.getElementById("charImg").src = results[topType].img;
+
+    document.getElementById("result").style.display = "block";
+}
+
+function copyLink(){
+    navigator.clipboard.writeText(location.href)
+        .then(()=> alert("링크 복사 완료!"))
+        .catch(()=> alert("복사 실패"));
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
